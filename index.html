@@ -520,7 +520,8 @@ render();showOff();
 if(!getMeta().firstUse)setMeta({firstUse:Date.now()});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(getMeta().cloudDirty)setTimeout(cloudPush,2000);
-{const m=getMeta();if(hasData()&&(!m.lastBackup||Date.now()-m.lastBackup>=7*864e5))setTimeout(()=>makeBackup('週1回の自動控え').then(ok=>{if(ok){bkCache.t=0;if(tab==='more')render()}}),3000)}
+const weekly=()=>{const m=getMeta();if(hasData()&&(!m.lastBackup||Date.now()-m.lastBackup>=7*864e5))setTimeout(()=>makeBackup('週1回の自動控え').then(ok=>{if(ok){bkCache.t=0;if(tab==='more')render()}}),3000)};
+weekly();document.addEventListener('visibilitychange',()=>{if(!document.hidden)weekly()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
